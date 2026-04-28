@@ -17,14 +17,7 @@ def char_width(char):
     """
     Get the display length of a unicode character.
     """
-    if ord(char) < 128:
-        return 1
-    elif unicodedata.east_asian_width(char) in ('F', 'W'):
-        return 2
-    elif unicodedata.category(char) in ('Mn',):
-        return 0
-    else:
-        return 1
+    pass
 
 
 def display_len(text):
@@ -32,8 +25,7 @@ def display_len(text):
     Get the display length of a string. This can differ from the character
     length if the string contains wide characters.
     """
-    text = unicodedata.normalize('NFD', text)
-    return sum(char_width(char) for char in text)
+    pass
 
 
 def filter_regex(names, regex):

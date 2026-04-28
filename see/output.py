@@ -79,15 +79,7 @@ class SeeResult(object):
         .. _fnmatch: https://docs.python.org/3/library/fnmatch.html
         .. _re: https://docs.python.org/3/library/re.html
         """
-        if isinstance(pattern, REGEX_TYPE):
-            func = tools.filter_regex
-        elif pattern.startswith('/'):
-            pattern = re.compile(pattern.strip('/'))
-            func = tools.filter_regex
-        else:
-            func = tools.filter_wildcard
-
-        return SeeResult(func(self, pattern))
+        pass
 
     def filter_ignoring_case(self, pattern):
         """
@@ -100,7 +92,7 @@ class SeeResult(object):
                 MyClass()
 
         """
-        return self.filter(re.compile(pattern, re.I))
+        pass
 
     def exclude(self, pattern):
         """
@@ -110,42 +102,21 @@ class SeeResult(object):
         Expects a regular expression string without the surrounding ``/``
         characters.
         """
-        # See https://stackoverflow.com/a/957581
-        return self.filter(re.compile('^((?!{0}).)*$'.format(pattern)))
+        pass
 
 
 def column_width(tokens):
     """
     Return a suitable column width to display one or more strings.
     """
-    get_len = tools.display_len if PY3 else len
-    lens = sorted(map(get_len, tokens or [])) or [0]
-    width = lens[-1]
-
-    # adjust for disproportionately long strings
-    if width >= 18:
-        most = lens[int(len(lens) * 0.9)]
-        if most < width + 6:
-            return most
-
-    return width
+    pass
 
 
 def justify_token(tok, col_width):
     """
     Justify a string to fill one or more columns.
     """
-    get_len = tools.display_len if PY3 else len
-    tok_len = get_len(tok)
-    diff_len = tok_len - len(tok) if PY3 else 0
-
-    cols = (int(math.ceil(float(tok_len) / col_width))
-            if col_width < tok_len + 4 else 1)
-
-    if cols > 1:
-        return tok.ljust((col_width * cols) + (4 * cols) - diff_len)
-    else:
-        return tok.ljust(col_width + 4 - diff_len)
+    pass
 
 
 def display_name(name, obj, local):
